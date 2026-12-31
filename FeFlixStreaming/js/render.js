@@ -64,7 +64,7 @@
 
   function friendlyErrorMessage(err) {
     if (err?.code === "NO_KEY") {
-      return "Configure sua chave da TMDB em js/config.js para carregar o catálogo.";
+      return "A integração com o catálogo está indisponível no momento. Tente novamente mais tarde.";
     }
     if (err?.code === "NETWORK") {
       return "Falha de conexão com a TMDB. Verifique sua internet e tente novamente.";
