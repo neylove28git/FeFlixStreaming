@@ -19,11 +19,13 @@
   window.FeflixAPI = {
     tmdbGet, imageUrl,
     getPopularMovies: (page = 1) => tmdbGet("movie/popular", { page }),
+    getBrazilianMovies: (page = 1) => tmdbGet("discover/movie", { page, region: "BR", with_original_language: "pt", with_origin_country: "BR", sort_by: "popularity.desc", include_adult: false }),
     getTrendingMovies: (period = "week") => tmdbGet("trending/movie/" + period),
     getNowPlayingMovies: (page = 1) => tmdbGet("movie/now_playing", { page }),
     getTopRatedMovies: (page = 1) => tmdbGet("movie/top_rated", { page }),
     getMovieDetails: id => tmdbGet("movie/" + id, { append_to_response: "credits,videos" }),
     getPopularTv: (page = 1) => tmdbGet("tv/popular", { page }),
+    getBrazilianTv: (page = 1) => tmdbGet("discover/tv", { page, with_original_language: "pt", with_origin_country: "BR", sort_by: "popularity.desc", include_adult: false }),
     getTrendingTv: (period = "week") => tmdbGet("trending/tv/" + period),
     getTopRatedTv: (page = 1) => tmdbGet("tv/top_rated", { page }),
     getTvDetails: id => tmdbGet("tv/" + id, { append_to_response: "credits,videos" }),

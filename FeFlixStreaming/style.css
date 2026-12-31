@@ -116,3 +116,194 @@ body.overlay-open{overflow:hidden}
 .catalogue-more:hover{background:#414141}
 .catalogue-more:disabled{opacity:.55}
 .search-panel[hidden]{display:none!important}
+
+
+/* ---------- Melhorias exclusivas para mobile ---------- */
+@media (max-width: 768px) {
+  :root {
+    --rail: 0px;
+    --inset: 16px;
+  }
+
+  /* Barra inferior: navegação acessível ao polegar */
+  .side-nav {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 8, 8, .97);
+    border-top: 1px solid #292929;
+    z-index: 40;
+  }
+  .side-nav .brand { display: none; }
+  .side-nav nav {
+    width: min(100%, 420px);
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+  }
+  .nav-item,
+  .nav-item:first-child {
+    flex: 1 1 0;
+    min-width: 44px;
+    min-height: 48px;
+    height: 48px;
+    margin: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+  }
+  .nav-item svg { width: 24px; height: 24px; transform: none; }
+  .nav-item.active { color: #fff; background: #242424; }
+
+  .feflix main {
+    margin-left: 0;
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+  .skip-link { left: 12px; }
+
+  /* Área principal: texto e ações legíveis, sem trocar o banner */
+  .feature.feature-rauls {
+    min-height: 420px;
+    height: auto;
+    padding: 34px var(--inset) 28px;
+    background-size: auto 100%;
+    background-position: center center;
+  }
+  .feature-rauls .feature-copy {
+    width: min(100%, 340px);
+    max-width: 340px;
+  }
+  .feature-rauls .feature-logo {
+    width: min(245px, 72vw);
+    max-width: 100%;
+    height: 74px;
+    max-height: 74px;
+  }
+  .feature-rauls .feature-copy p {
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .feature-actions { gap: 10px; }
+  .feature-actions button {
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  /* Carrosséis com gesto horizontal natural e controles maiores */
+  .card-track {
+    gap: 12px;
+    padding-left: var(--inset);
+    padding-right: var(--inset);
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  .row-controls { opacity: 1; gap: 6px; }
+  .row-controls button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 8px;
+    background: #1d1d1d;
+  }
+  .row-heading { gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .row-heading h2,
+  .catalogue-heading h2,
+  .search-panel label { font-size: 18px; line-height: 1.35; }
+
+  /* Cartazes inteiros, sem deformação ou recorte */
+  .poster-button {
+    aspect-ratio: 2 / 3;
+    background: #171717;
+  }
+  .poster-button img {
+    object-fit: contain;
+    object-position: center;
+  }
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .movie-card h3 {
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* Busca e controles com área mínima de toque */
+  .search-panel { margin-left: var(--inset); margin-right: var(--inset); }
+  .search-box { min-height: 52px; gap: 10px; padding: 8px 10px; }
+  .search-box input { min-height: 44px; font-size: 16px; }
+  .search-box button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .catalogue-more {
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 15px;
+  }
+
+  /* Detalhes, temporadas e player */
+  .overlay-back,
+  .player-back {
+    min-height: 48px;
+    padding: 12px 16px;
+    margin: 10px 0 0 12px;
+    font-size: 14px;
+  }
+  .detail-backdrop { background-size: contain; background-repeat: no-repeat; background-color: #080808; }
+  .detail-body {
+    margin-top: -34px;
+    padding-left: var(--inset);
+    padding-right: var(--inset);
+    gap: 14px;
+  }
+  .detail-poster {
+    width: 112px;
+    flex: 0 0 112px;
+    height: auto;
+    object-fit: contain;
+  }
+  .detail-info { flex: 1 1 100%; padding-top: 0; }
+  .detail-info h2 { font-size: 23px; line-height: 1.25; }
+  .detail-overview { font-size: 15px; line-height: 1.55; }
+  .detail-watch { min-height: 48px; padding: 0 18px; }
+  .season-picker { align-items: stretch; flex-direction: column; gap: 8px; }
+  .season-picker select { min-height: 48px; font-size: 16px; }
+  .episode-list { gap: 10px; padding-bottom: 28px; }
+  .episode-row {
+    min-height: 76px;
+    gap: 10px;
+    padding: 10px;
+  }
+  .episode-thumb { flex-basis: 96px; height: 64px; }
+  .episode-text { font-size: 13px; line-height: 1.4; }
+  .episode-text strong { font-size: 14px; }
+  .player-wrap { min-height: 100dvh; }
+  .player-frame { height: 100dvh; }
+}
+
+@media (max-width: 380px) {
+  .feature.feature-rauls { min-height: 400px; }
+  .feature-rauls .feature-logo { width: min(210px, 68vw); }
+  .feature-actions { gap: 8px; }
+  .feature-actions button { padding: 0 12px; font-size: 13px; }
+  .movie-grid { gap: 16px 9px; }
+}
