@@ -23,8 +23,19 @@
   function loadPopular(trackEl) {
     return loadRow(trackEl, api.getPopularTv, "tv");
   }
-  function loadTrending(trackEl) {
-    return loadRow(trackEl, () => api.getTrendingTv("week"), "tv");
+  async function loadTrending(trackEl) {
+    if (!trackEl) return;
+    trackEl.innerHTML = `<p class="row-loading">Carregando…</p>`;
+    try {
+      const [data, rauls] = await Promise.all([api.getTrendingTv("week"), api.searchMulti("RAULS", 1).catch(() => ({ results: [] }))]);
+      const raulsItem = (rauls.results || []).find(item => item.media_type === "tv" && /raul/i.test(item.name || ""));
+      const seen = new Set();
+      const trending = (data.results || []).filter(item => item.poster_path && !seen.has(item.id) && seen.add(item.id));
+      if (raulsItem && !seen.has(raulsItem.id)) trending.unshift(raulsItem);
+      render.renderRow(trackEl, trending.slice(0, 20), "tv");
+    } catch (err) {
+      render.renderRowError(trackEl, render.friendlyErrorMessage(err));
+    }
   }
   function loadTopRated(trackEl) {
     return loadRow(trackEl, api.getTopRatedTv, "tv");
