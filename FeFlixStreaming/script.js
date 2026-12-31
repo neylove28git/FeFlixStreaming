@@ -77,11 +77,13 @@
         container.querySelector("[data-search]")?.focus({ preventScroll: true });
       }
 
-      if (btn.dataset.featureWatch) {
+      // Os atributos data-feature-* são vazios por natureza; use
+      // hasAttribute para detectar os botões corretamente.
+      if (btn.hasAttribute("data-feature-watch")) {
         if (raulsSeriesId) openPlayer("tv", raulsSeriesId, 1, 1);
-        else findRaulsAndPlay();
+        else findRaulsAndPlay(false);
       }
-      if (btn.dataset.featureInfo) {
+      if (btn.hasAttribute("data-feature-info")) {
         if (raulsSeriesId) openDetail("tv", raulsSeriesId);
         else findRaulsAndPlay(true);
       }
