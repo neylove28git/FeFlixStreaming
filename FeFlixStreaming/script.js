@@ -15,6 +15,9 @@
 
   const featureCopy = "Biel, um jovem operador de telemarketing, se envolve em um esquema de golpes digitais com seu primo e acaba entrando na Tropa dos 7.";
   let raulsSeriesId = null;
+  let moviesPage = 0;
+  let seriesPage = 0;
+  let activeView = "home";
 
   // ---------- Navegação básica (preservada do projeto original) ----------
   function setupNav(container, openDialog) {
@@ -39,6 +42,10 @@
       const btn = event.target instanceof Element ? event.target.closest("button") : null;
       if (!btn || !container.contains(btn)) return;
 
+      if (btn.dataset.view) {
+        showView(btn.dataset.view);
+      }
+
       if (btn.dataset.go) {
         closeDetail();
         closePlayer();
@@ -51,8 +58,8 @@
       }
 
       if (btn.hasAttribute("data-search")) {
+        showView("search");
         container.querySelector(".search-panel")?.classList.add("is-open");
-        goTo("busca");
         searchInput?.focus({ preventScroll: true });
       }
 
@@ -65,13 +72,17 @@
       if (btn.hasAttribute("data-close-search")) {
         if (searchInput) searchInput.value = "";
         onSearchInput();
-        container.querySelector(".search-panel")?.classList.remove("is-open");
+        showView("home");
         container.querySelector("[data-search]")?.focus({ preventScroll: true });
       }
 
-      if (btn.dataset.featureWatch || btn.dataset.featureInfo) {
+      if (btn.dataset.featureWatch) {
+        if (raulsSeriesId) openPlayer("tv", raulsSeriesId, 1, 1);
+        else findRaulsAndPlay();
+      }
+      if (btn.dataset.featureInfo) {
         if (raulsSeriesId) openDetail("tv", raulsSeriesId);
-        else openDialogHandler("info");
+        else findRaulsAndPlay(true);
       }
 
       if (btn.dataset.dialog) openDialog(btn.dataset.dialog);
@@ -119,6 +130,71 @@
       searchInput?.removeEventListener("input", onSearchInput);
       cleanups.forEach((fn) => fn());
     };
+  }
+
+  function showView(view) {
+    activeView = view;
+    const sections = Array.from(containerSections());
+    sections.forEach((section) => { section.hidden = true; });
+    if (view === "home") {
+      sections.filter((section) => section.id !== "movies-page" && section.id !== "series-page")
+        .forEach((section) => { section.hidden = false; });
+      document.querySelector(".search-panel")?.classList.remove("is-open");
+    } else if (view === "search") {
+      const search = document.querySelector(".search-panel");
+      if (search) { search.hidden = false; search.classList.add("is-open"); }
+    } else if (view === "movies") {
+      document.querySelector("#movies-page").hidden = false;
+      loadListing("movie", 1);
+    } else if (view === "series") {
+      document.querySelector("#series-page").hidden = false;
+      loadListing("tv", 1);
+    }
+    root.querySelectorAll(".nav-item").forEach((item) => {
+      const selected = item.dataset.view === view || (view === "home" && item.dataset.go === "inicio") || (view === "search" && item.hasAttribute("data-search"));
+      item.classList.toggle("active", selected);
+      if (selected) item.setAttribute("aria-current", "page"); else item.removeAttribute("aria-current");
+    });
+    window.scrollTo({top:0,behavior:"instant"});
+  }
+
+  function containerSections() {
+    return document.querySelectorAll("main > section");
+  }
+
+  async function loadListing(type, page) {
+    const grid = document.querySelector(type === "movie" ? "#movies-page-grid" : "#series-page-grid");
+    const button = document.querySelector(type === "movie" ? "#movies-more" : "#series-more");
+    if (!grid || !button) return;
+    if (page === 1) grid.innerHTML = '<p class="row-loading">Carregando…</p>';
+    button.disabled = true;
+    try {
+      const data = type === "movie"
+        ? await window.FeflixAPI.getPopularMovies(page)
+        : await window.FeflixAPI.getPopularTv(page);
+      const items = (data.results || []).map(item => ({...item, media_type:type}));
+      if (page === 1) window.FeflixRender.renderGrid(grid, items);
+      else grid.insertAdjacentHTML("beforeend", items.filter(item => item.poster_path).map(item => window.FeflixRender.posterCardHTML(item,type)).join(""));
+      if (type === "movie") moviesPage = page; else seriesPage = page;
+      button.hidden = page >= (data.total_pages || page);
+      button.disabled = false;
+    } catch (error) {
+      if (page === 1) window.FeflixRender.renderRowError(grid, window.FeflixRender.friendlyErrorMessage(error));
+      button.disabled = false;
+    }
+  }
+
+  async function findRaulsAndPlay(openDetails = false) {
+    try {
+      const data = await window.FeflixAPI.searchMulti("RAULS", 1);
+      const result = (data.results || []).find(item => item.media_type === "tv" && /raul/i.test(item.name || ""));
+      if (!result) { openDialogHandler("info"); return; }
+      raulsSeriesId = result.id;
+      if (openDetails) openDetail("tv", raulsSeriesId);
+      else openPlayer("tv", raulsSeriesId, 1, 1);
+    } catch (_) {
+      openDialogHandler("info");
+    }
   }
 
   // ---------- Página de detalhes (filme ou série) ----------
@@ -257,6 +333,8 @@
     });
 
     document.querySelector("#detail-close")?.addEventListener("click", closeDetail);
+    document.querySelector("#movies-more")?.addEventListener("click", () => loadListing("movie", moviesPage + 1));
+    document.querySelector("#series-more")?.addEventListener("click", () => loadListing("tv", seriesPage + 1));
 
     loadHome();
 
