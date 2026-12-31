@@ -18,14 +18,17 @@
   const imageUrl = (path, size = "w500") => path ? CFG.TMDB_IMAGE_BASE + size + path : null;
   window.FeflixAPI = {
     tmdbGet, imageUrl,
-    getPopularMovies: (page = 1) => tmdbGet("movie/popular", { page }),
-    getBrazilianMovies: (page = 1) => tmdbGet("discover/movie", { page, region: "BR", with_original_language: "pt", with_origin_country: "BR", sort_by: "popularity.desc", include_adult: false }),
+    getPopularMovies: (page = 1) => tmdbGet("discover/movie", { page, with_original_language: "pt", sort_by: "popularity.desc", "vote_count.gte": 50, include_adult: false }),
+    getRecentMovies: (page = 1) => tmdbGet("movie/now_playing", { page, region: "BR" }),
+    getHighlyRatedMovies: (page = 1) => tmdbGet("discover/movie", { page, sort_by: "vote_average.desc", "vote_count.gte": 300, "vote_average.gte": 7.5, include_adult: false }),
+    
     getTrendingMovies: (period = "week") => tmdbGet("trending/movie/" + period),
     getNowPlayingMovies: (page = 1) => tmdbGet("movie/now_playing", { page }),
     getTopRatedMovies: (page = 1) => tmdbGet("movie/top_rated", { page }),
     getMovieDetails: id => tmdbGet("movie/" + id, { append_to_response: "credits,videos" }),
-    getPopularTv: (page = 1) => tmdbGet("tv/popular", { page }),
-    getBrazilianTv: (page = 1) => tmdbGet("discover/tv", { page, with_original_language: "pt", with_origin_country: "BR", sort_by: "popularity.desc", include_adult: false }),
+    getPopularTv: (page = 1) => tmdbGet("discover/tv", { page, with_original_language: "pt", sort_by: "popularity.desc", "vote_count.gte": 30, include_adult: false }),
+    getRecentTv: (page = 1) => tmdbGet("tv/on_the_air", { page }),
+    
     getTrendingTv: (period = "week") => tmdbGet("trending/tv/" + period),
     getTopRatedTv: (page = 1) => tmdbGet("tv/top_rated", { page }),
     getTvDetails: id => tmdbGet("tv/" + id, { append_to_response: "credits,videos" }),
