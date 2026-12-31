@@ -38,8 +38,20 @@
   function loadTrending(trackEl) {
     return loadRow(trackEl, () => api.getTrendingMovies("week"), "movie");
   }
-  function loadNowPlaying(trackEl) {
-    return loadRow(trackEl, api.getRecentMovies, "movie");
+  async function loadNowPlaying(trackEl) {
+    if (!trackEl) return;
+    trackEl.innerHTML = `<p class="row-loading">Carregando…</p>`;
+    try {
+      const [movies, series] = await Promise.all([api.getRecentMovies(1), api.getRecentTv(1)]);
+      const combined = [
+        ...(movies.results || []).map(item => ({ ...item, media_type: "movie" })),
+        ...(series.results || []).map(item => ({ ...item, media_type: "tv" })),
+      ].filter(item => item.poster_path)
+        .sort((a, b) => String(b.release_date || b.first_air_date || "").localeCompare(String(a.release_date || a.first_air_date || "")));
+      render.renderRow(trackEl, combined.slice(0, 20));
+    } catch (err) {
+      render.renderRowError(trackEl, render.friendlyErrorMessage(err));
+    }
   }
   function loadTopRated(trackEl) {
     return loadRow(trackEl, api.getHighlyRatedMovies, "movie");
