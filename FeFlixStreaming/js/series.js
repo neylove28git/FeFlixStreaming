@@ -11,8 +11,11 @@
     if (!trackEl) return;
     trackEl.innerHTML = `<p class="row-loading">Carregando…</p>`;
     try {
-      const data = await fetcher();
-      render.renderRow(trackEl, data.results, mediaType);
+      const [data, brazilian] = await Promise.all([fetcher(), api.getBrazilianTv().catch(() => ({ results: [] }))]);
+      const seen = new Set();
+      const prioritized = [...(brazilian.results || []), ...(data.results || [])]
+        .filter(item => item.poster_path && !seen.has(item.id) && seen.add(item.id)).slice(0, 20);
+      render.renderRow(trackEl, prioritized, mediaType);
     } catch (err) {
       render.renderRowError(trackEl, render.friendlyErrorMessage(err));
     }
