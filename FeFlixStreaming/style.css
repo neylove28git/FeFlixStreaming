@@ -53,3 +53,40 @@ body.overlay-open{overflow:hidden}
 
 @media(max-width:800px){.detail-body{margin-top:-60px}.detail-poster{width:140px;flex-basis:140px}.detail-info{padding-top:50px}.detail-info h2{font-size:22px}}
 @media(max-width:600px){.detail-backdrop{height:34vh;min-height:200px}.episode-thumb{flex-basis:100px;height:56px}}
+
+/* ---------- Destaque principal: RAULS ---------- */
+.feature.feature-rauls{
+  height:430px;
+  padding-top:54px;
+  display:flex;
+  align-items:flex-end;
+  background-image:
+    linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 12%,rgba(0,0,0,.68) 31%,rgba(0,0,0,.12) 64%,rgba(0,0,0,.08) 100%),
+    linear-gradient(0deg,#000 0%,transparent 36%),
+    url("https://dnm.nflximg.net/api/v6/s0XAg4q_jvYbSSbLvySyUsliNSg/AAAAQavY_hzsp0wu5PHd-lr3IzZJ2JwmUtQvovhtOGZbs51HZIVN6FIfPM8EKUqm0tQbSLczjU8ROAlPXN1IO0ethDR8zOhu7ynvHbHVC3UhhtXObScLo8H6H1S1OdJSfIDOduMoL7tab3MYE3XVyf2Cx6amAE4s4.jpg?r=f90");
+  background-size:cover;
+  background-position:center 34%;
+}
+.feature-rauls .feature-copy{max-width:410px;margin-bottom:18px}
+.feature-rauls .feature-title{
+  color:#ffd400;
+  font-family:Impact,"Arial Black",sans-serif;
+  font-size:clamp(64px,7vw,112px);
+  font-weight:900;
+  line-height:.88;
+  letter-spacing:-3px;
+  margin:0 0 12px;
+  text-shadow:0 2px 2px #0008;
+}
+.feature-rauls .feature-rank{margin-bottom:10px;color:#fff}
+.feature-rauls .feature-copy p{color:#f0f0f0;font-size:16px;line-height:1.28;max-width:390px}
+@media(max-width:800px){
+  .feature.feature-rauls{height:410px;padding-top:70px;background-position:58% center}
+  .feature-rauls .feature-copy{max-width:390px}
+}
+@media(max-width:600px){
+  .feature.feature-rauls{min-height:430px;height:auto;padding-top:80px;padding-bottom:28px;background-position:58% center}
+  .feature-rauls .feature-copy{margin-bottom:0}
+  .feature-rauls .feature-title{font-size:64px;letter-spacing:-2px}
+  .feature-rauls .feature-copy p{font-size:14px;line-height:1.35}
+}
