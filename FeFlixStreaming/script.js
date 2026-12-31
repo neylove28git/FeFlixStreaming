@@ -13,8 +13,8 @@
   const playerView = document.querySelector("#player-view");
   const playerContent = document.querySelector("#player-content");
 
-  const featureCopy =
-    "Quando a Terra sofre uma invasão alienígena, um capitão inexperiente e sua tripulação de uma nave experimental se lançam no espaço profundo. Ao descobrirem os restos de uma civilização perdida, eles percebem que a guerra da humanidade só está começando.";
+  const featureCopy = "Biel, um jovem operador de telemarketing, se envolve em um esquema de golpes digitais com seu primo e acaba entrando na Tropa dos 7.";
+  let raulsSeriesId = null;
 
   // ---------- Navegação básica (preservada do projeto original) ----------
   function setupNav(container, openDialog) {
@@ -67,6 +67,11 @@
         onSearchInput();
         container.querySelector(".search-panel")?.classList.remove("is-open");
         container.querySelector("[data-search]")?.focus({ preventScroll: true });
+      }
+
+      if (btn.dataset.featureWatch || btn.dataset.featureInfo) {
+        if (raulsSeriesId) openDetail("tv", raulsSeriesId);
+        else openDialogHandler("info");
       }
 
       if (btn.dataset.dialog) openDialog(btn.dataset.dialog);
@@ -184,7 +189,27 @@
     const trendingTvTrack = document.querySelector("#series-em-alta .card-track");
     const allGrid = document.querySelector(".movie-grid");
 
+    const featureTitle = document.querySelector(".feature-title");
+    const featureDescription = document.querySelector(".feature-description");
+    const featureRank = document.querySelector(".feature-rank span:last-child");
+
     const jobs = [
+      (async () => {
+        try {
+          const data = await window.FeflixAPI.searchMulti("RAULS", 1);
+          const result = (data.results || []).find(item =>
+            item.media_type === "tv" && String(item.name || "").toLowerCase() === "rauls"
+          ) || (data.results || []).find(item => item.media_type === "tv" && /raul/i.test(item.name || ""));
+          if (result) {
+            raulsSeriesId = result.id;
+            if (featureTitle) featureTitle.textContent = result.name || "RAULS";
+            if (featureDescription) featureDescription.textContent = result.overview || featureCopy;
+            if (featureRank) featureRank.textContent = "#1 em séries hoje";
+          }
+        } catch (error) {
+          console.warn("[FeFlix] Não foi possível localizar RAULS na TMDB.", error);
+        }
+      })(),
       window.FeflixMovies.loadTrending(trendingTrack),
       window.FeflixMovies.loadPopular(popularMoviesTrack),
       window.FeflixMovies.loadNowPlaying(nowPlayingTrack),
