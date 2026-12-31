@@ -3,7 +3,7 @@
   const CFG = window.FEFLIX_CONFIG;
   const cache = new Map();
   async function tmdbGet(path, params = {}) {
-    const cleanPath = String(path).replace(/^\\/+/, "");
+    const cleanPath = String(path).replace(/^\/+/, "");
     if (!cleanPath || cleanPath.split("/").some(part => !part || part === ".." || part === ".")) throw new Error("TMDB_INVALID_PATH");
     const allParams = { language: CFG.TMDB_LANGUAGE, ...params };
     const key = cleanPath + "?" + new URLSearchParams(allParams).toString();
