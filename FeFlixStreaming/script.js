@@ -172,13 +172,9 @@
     if (page === 1) grid.innerHTML = '<p class="row-loading">Carregando…</p>';
     button.disabled = true;
     try {
-      const [data, brazilian] = await Promise.all([
-        type === "movie" ? window.FeflixAPI.getPopularMovies(page) : window.FeflixAPI.getPopularTv(page),
-        type === "movie" ? window.FeflixAPI.getBrazilianMovies(page).catch(() => ({ results: [] })) : window.FeflixAPI.getBrazilianTv(page).catch(() => ({ results: [] })),
-      ]);
-      const seen = new Set();
-      const items = [...(brazilian.results || []), ...(data.results || [])]
-        .filter(item => item.poster_path && !seen.has(item.id) && seen.add(item.id))
+      const data = await (type === "movie" ? window.FeflixAPI.getPopularMovies(page) : window.FeflixAPI.getPopularTv(page));
+      const items = (data.results || [])
+        .filter(item => item.poster_path)
         .map(item => ({ ...item, media_type:type }));
       if (page === 1) window.FeflixRender.renderGrid(grid, items);
       else grid.insertAdjacentHTML("beforeend", items.filter(item => item.poster_path).map(item => window.FeflixRender.posterCardHTML(item,type)).join(""));
@@ -306,15 +302,11 @@
     // Seção "Todos" = combina populares de filmes e séries já carregados
     if (allGrid) {
       try {
-        const [moviesData, tvData, brazilianMovies, brazilianTv] = await Promise.all([
+        const [moviesData, tvData] = await Promise.all([
           window.FeflixAPI.getPopularMovies(1), window.FeflixAPI.getPopularTv(1),
-          window.FeflixAPI.getBrazilianMovies(1).catch(() => ({ results: [] })),
-          window.FeflixAPI.getBrazilianTv(1).catch(() => ({ results: [] })),
         ]);
         const seen = new Set();
         const combined = [
-          ...(brazilianMovies.results || []).map(m => ({ ...m, media_type: "movie" })),
-          ...(brazilianTv.results || []).map(t => ({ ...t, media_type: "tv" })),
           ...(moviesData.results || []).map(m => ({ ...m, media_type: "movie" })),
           ...(tvData.results || []).map(t => ({ ...t, media_type: "tv" })),
         ].filter(item => item.poster_path && !seen.has(item.media_type + item.id) && seen.add(item.media_type + item.id));
