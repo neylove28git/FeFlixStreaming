@@ -47,6 +47,7 @@
       }
 
       if (btn.dataset.go) {
+        if (btn.dataset.go === "inicio") showView("home");
         closeDetail();
         closePlayer();
         goTo(btn.dataset.go);
