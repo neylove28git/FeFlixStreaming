@@ -107,3 +107,12 @@ body.overlay-open{overflow:hidden}
   .feature-rauls .feature-rank{font-size:14px}
   .feature-rauls .feature-copy p{font-size:14px;line-height:1.35}
 }
+
+/* Navegação por catálogo */
+.catalogue-page{padding:24px var(--inset) 48px;min-height:70vh}
+.catalogue-page .catalogue-heading{margin-bottom:20px}
+.catalogue-page .movie-grid{gap:22px 14px}
+.catalogue-more{display:block;margin:28px auto 0;padding:12px 24px;border-radius:5px;background:#292929;color:#fff;font-weight:600}
+.catalogue-more:hover{background:#414141}
+.catalogue-more:disabled{opacity:.55}
+.search-panel[hidden]{display:none!important}
