@@ -23,10 +23,9 @@
     if (!trackEl) return;
     trackEl.innerHTML = `<p class="row-loading">Carregando…</p>`;
     try {
-      const [data, brazilian] = await Promise.all([fetcher(), api.getBrazilianMovies().catch(() => ({ results: [] }))]);
+      const data = await fetcher();
       const seen = new Set();
-      const prioritized = [...(brazilian.results || []), ...(data.results || [])]
-        .filter(item => item.poster_path && !seen.has(item.id) && seen.add(item.id)).slice(0, 20);
+      const prioritized = (data.results || []).filter(item => item.poster_path && !seen.has(item.id) && seen.add(item.id)).slice(0, 20);
       render.renderRow(trackEl, prioritized, mediaType);
     } catch (err) {
       render.renderRowError(trackEl, render.friendlyErrorMessage(err));
@@ -40,10 +39,10 @@
     return loadRow(trackEl, () => api.getTrendingMovies("week"), "movie");
   }
   function loadNowPlaying(trackEl) {
-    return loadRow(trackEl, api.getNowPlayingMovies, "movie");
+    return loadRow(trackEl, api.getRecentMovies, "movie");
   }
   function loadTopRated(trackEl) {
-    return loadRow(trackEl, api.getTopRatedMovies, "movie");
+    return loadRow(trackEl, api.getHighlyRatedMovies, "movie");
   }
 
   function formatRuntime(minutes) {
