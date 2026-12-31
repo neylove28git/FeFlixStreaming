@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FeFlix — Filmes e séries</title>
+<meta name="description" content="Explore filmes e séries na FeFlix, com catálogo real via TMDB." />
+<link rel="icon" href="assets/logo/logo-feflix.png" />
+<link rel="stylesheet" href="style.css" />
+<script src="js/config.js"></script>
+<script src="js/api.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/movies.js" defer></script>
+<script src="js/series.js" defer></script>
+<script src="js/player.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<link rel="preload" as="image" href="assets/logo/logo-feflix.png" fetchPriority="high" />
+<div class="feflix">
+  <a href="#inicio" class="skip-link">Ir para o conteúdo</a>
+
+  <aside class="side-nav" aria-label="Navegação principal">
+    <button class="brand" data-go="inicio" aria-label="FeFlix — início">
+      <img src="assets/logo/logo-feflix.png" alt="FeFlix" fetchPriority="high" />
+    </button>
+    <nav>
+      <button class="nav-item active" data-go="inicio" aria-label="Início" aria-current="page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      </button>
+      <button class="nav-item" data-search="true" aria-label="Buscar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+      </button>
+      <button class="nav-item" data-go="todos" aria-label="Novidades">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 9-6-6-6 6"></path><path d="M12 3v14"></path><path d="M5 21h14"></path></svg>
+      </button>
+      <button class="nav-item" data-go="series-em-alta" aria-label="Séries">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg>
+      </button>
+    </nav>
+  </aside>
+
+  <main id="inicio">
+    <section class="feature" aria-label="Destaque da FeFlix">
+      <div class="feature-copy">
+        <h1 class="feature-rank"><span class="age">16</span><span>#1 em séries hoje</span></h1>
+        <p>Quando a Terra sofre uma invasão alienígena, um capitão inexperiente e sua tripulação de uma nave experimental se lançam no espaço profundo. Ao descobrirem os restos de uma civilização perdida, eles percebem que a guerra da humanidade só está começando.</p>
+        <div class="feature-actions">
+          <button class="watch-button" data-dialog="watch">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+            Assistir
+          </button>
+          <button class="info-button" data-dialog="info">Mais informações</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-row" id="em-alta" aria-labelledby="em-alta-title">
+      <div class="row-heading">
+        <h2 id="em-alta-title">Em alta agora</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Em alta agora" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Em alta agora"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Em alta agora"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="content-row" id="populares-filmes" aria-labelledby="populares-filmes-title">
+      <div class="row-heading">
+        <h2 id="populares-filmes-title">Filmes populares</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Filmes populares" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Filmes populares"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Filmes populares"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="content-row" id="lancamentos" aria-labelledby="lancamentos-title">
+      <div class="row-heading">
+        <h2 id="lancamentos-title">Lançamentos</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Lançamentos" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Lançamentos"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Lançamentos"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="content-row" id="populares-series" aria-labelledby="populares-series-title">
+      <div class="row-heading">
+        <h2 id="populares-series-title">Séries populares</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Séries populares" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Séries populares"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Séries populares"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="content-row" id="series-em-alta" aria-labelledby="series-em-alta-title">
+      <div class="row-heading">
+        <h2 id="series-em-alta-title">Séries em alta</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Séries em alta" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Séries em alta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Séries em alta"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="content-row" id="mais-avaliados" aria-labelledby="mais-avaliados-title">
+      <div class="row-heading">
+        <h2 id="mais-avaliados-title">Filmes mais bem avaliados</h2>
+        <div class="row-controls">
+          <button data-scroll="-1" aria-label="Anterior em Filmes mais bem avaliados" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <button data-scroll="1" aria-label="Próximo em Filmes mais bem avaliados"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </div>
+      </div>
+      <div class="card-track" aria-label="Filmes mais bem avaliados"><p class="row-loading">Carregando…</p></div>
+    </section>
+
+    <section class="search-panel" id="busca" aria-label="Busca no catálogo">
+      <label for="movie-search">Buscar na FeFlix</label>
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        <input id="movie-search" type="search" placeholder="Buscar filmes e séries" />
+        <button data-clear="true" aria-label="Limpar busca"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <button data-close-search="true" aria-label="Fechar busca"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+      </div>
+      <p class="search-status" aria-live="polite"></p>
+      <div class="movie-grid" id="search-results-grid"></div>
+    </section>
+
+    <section class="all-catalogue" id="todos" aria-labelledby="all-title">
+      <div class="catalogue-heading"><h2 id="all-title">Todos os filmes e séries</h2></div>
+      <div class="movie-grid"><p class="row-loading">Carregando…</p></div>
+    </section>
+  </main>
+</div>
+
+<!-- Página de detalhes (filme ou série) -->
+<div class="overlay-view" id="detail-view" hidden>
+  <button class="overlay-back" id="detail-close" type="button" aria-label="Fechar detalhes">✕ Fechar</button>
+  <div id="detail-content" class="detail-content"></div>
+</div>
+
+<!-- Área de reprodução (player BingeAPI) -->
+<div class="overlay-view" id="player-view" hidden>
+  <div id="player-content" class="player-content"></div>
+</div>
+
+<dialog class="feflix-dialog" id="content-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+  <button class="dialog-close" aria-label="Fechar informações">✕</button>
+  <h2 id="dialog-title"></h2>
+  <p id="dialog-copy"></p>
+  <p id="dialog-note">Esta versão apresenta o catálogo e suas capas. Para assistir, é necessário adicionar os arquivos de vídeo e os direitos de exibição.</p>
+</dialog>
+</body>
+</html>

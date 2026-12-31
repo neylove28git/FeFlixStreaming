@@ -1,0 +1,55 @@
+@font-face{font-family:Roboto;font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/roboto-400.ttf") format("truetype");}
+@font-face{font-family:Roboto;font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/roboto-500.ttf") format("truetype");}
+@font-face{font-family:Roboto;font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/roboto-600.ttf") format("truetype");}
+@font-face{font-family:Roboto;font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/roboto-700.ttf") format("truetype");}
+:root{--background:#000;--foreground:#f3f3f3;--muted:#aaa;--card:#333;--secondary:#3a3a3a;--primary:#e50914;--rail:88px;--inset:28px;color-scheme:dark;font-family:Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--foreground);font-family:Roboto,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}button:disabled{cursor:default}h1,h2,p{margin:0}.skip-link{position:fixed;z-index:100;top:10px;left:100px;transform:translateY(-200%);background:var(--foreground);color:var(--background);padding:12px}.skip-link:focus{transform:none}
+.side-nav{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--background);z-index:20}.brand{display:grid;place-items:center;width:88px;height:92px;background:transparent}.brand img{width:57px;height:57px;object-fit:contain}.side-nav nav{margin-top:56px;display:flex;flex-direction:column;gap:22px}.nav-item{display:grid;place-items:center;width:100%;height:30px;background:transparent;color:#808080}.nav-item:first-child{margin-bottom:16px}.nav-item.active,.nav-item:hover{color:var(--foreground)}.nav-item svg{width:24px;height:24px;stroke-width:2.8;transform:translateX(4px)}.feflix main{margin-left:var(--rail);min-width:0}.feature{height:423px;position:relative;padding:174px var(--inset) 33px;background:radial-gradient(ellipse at 52% 0%,#353535 0%,#202020 31%,#090909 63%,var(--background) 87%)}.feature-copy{max-width:448px;position:relative}.feature-rank{display:flex;gap:9px;align-items:center;font-size:20px;font-weight:700;line-height:25px;margin-bottom:12px}.age{background:#888;border-radius:3px;font-size:16px;line-height:24px;width:25px;text-align:center}.feature-copy p{color:var(--muted);font-size:17.5px;line-height:24.5px;font-weight:400;margin-bottom:16px}.feature-actions{display:flex;gap:13px}.feature-actions button{border-radius:5px;height:41px;padding:0 18px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:12px}.watch-button{background:#efefef;color:var(--background)}.watch-button svg{width:21px;height:21px}.info-button{background:var(--secondary);color:var(--foreground)}.feature-actions button:hover{opacity:.85}.content-row{margin-bottom:26px;scroll-margin-top:28px}.row-heading{padding:8px var(--inset) 9px;display:flex;align-items:center;justify-content:space-between}.row-heading h2,.catalogue-heading h2{font-size:21px;font-weight:700;line-height:25px}.row-controls{display:flex;gap:4px;opacity:0;transition:opacity .15s}.content-row:hover .row-controls,.content-row:focus-within .row-controls{opacity:1}.row-controls button{background:transparent;color:var(--foreground);width:24px;height:24px;display:grid;place-items:center}.row-controls svg{width:18px;height:18px}.row-controls button:disabled{opacity:.3}.card-track{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:0 var(--inset);scroll-padding-left:var(--inset);scroll-snap-type:x mandatory}.card-track::-webkit-scrollbar{display:none}.empty-card{flex:0 0 191px;height:107px;border-radius:5px;background:linear-gradient(120deg,#363636,#323232);scroll-snap-align:start}.content-row.continue{margin-bottom:38px}.continue .empty-card{height:103px}.all-catalogue{padding:0 var(--inset) 48px;scroll-margin-top:28px}.catalogue-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}.catalogue-heading span{font-size:13px;color:var(--muted)}.movie-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.movie-grid>.empty-card{width:100%;height:auto;aspect-ratio:191/107;min-width:0}.movie-card{content-visibility:auto;contain-intrinsic-size:auto 320px;min-width:0}.poster-button{display:block;position:relative;width:100%;padding:0;aspect-ratio:2/3;background:var(--card);border-radius:5px;overflow:hidden;color:var(--foreground)}.poster-button img{display:block;width:100%;height:100%;object-fit:cover}.poster-button .poster-play{position:absolute;inset:0;display:grid;place-items:center;background:#0006;opacity:0;transition:opacity .18s}.poster-button:hover .poster-play,.poster-button:focus-visible .poster-play{opacity:1}.poster-play svg{width:38px;height:38px}.movie-card h3{font-size:14px;font-weight:500;margin:10px 0 0;line-height:20px}.empty-results{padding:32px 0;color:var(--muted)}.search-panel{display:none;margin:0 var(--inset) 28px}.search-panel.is-open{display:block}.search-panel label{display:block;font-size:21px;font-weight:700;margin-bottom:15px}.search-box{display:flex;align-items:center;gap:12px;max-width:600px;background:#171717;border:1px solid #666;border-radius:4px;padding:12px}.search-box input{width:100%;min-width:0;background:transparent;border:0;color:var(--foreground);outline:none}.search-box button{background:transparent;color:var(--foreground)}.search-status{font-size:14px;color:var(--muted);margin-top:12px}.feflix-dialog{background:#181818;color:var(--foreground);border:1px solid #444;max-width:520px;border-radius:8px;padding:30px;width:calc(100% - 32px)}.feflix-dialog h2{font-size:24px}.feflix-dialog p{font-size:15px;line-height:1.7;color:var(--muted);margin-top:14px}.feflix-dialog .dialog-poster{width:120px;border-radius:4px;margin-top:16px}.feflix-dialog::backdrop{background:#000b}.dialog-close{position:absolute;top:12px;right:12px;color:var(--foreground);background:transparent;padding:6px}.dialog-close svg{width:20px;height:20px}[hidden]{display:none!important}
+@media(min-width:1600px){.movie-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:1100px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){:root{--rail:68px;--inset:22px}.brand{width:68px}.feature{padding-top:140px;height:410px}.feature-copy{max-width:440px}.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-item svg{width:23px;height:23px}}
+@media(max-width:600px){:root{--rail:52px;--inset:16px}.brand{width:52px;height:82px}.brand img{width:46px;height:46px}.side-nav nav{margin-top:35px;gap:23px}.nav-item svg{width:21px;height:21px}.feature{height:auto;min-height:410px;padding-top:125px;padding-bottom:32px;background:radial-gradient(ellipse at 85% 0%,#303030,#101010 55%,#000 85%)}.feature-rank{font-size:17px;gap:8px}.feature-copy p{font-size:15px;line-height:21px;margin-bottom:17px}.feature-actions{gap:8px;flex-wrap:wrap}.feature-actions button{font-size:13px;padding:0 12px;height:38px;gap:8px}.row-heading h2,.catalogue-heading h2,.search-panel label{font-size:18px;line-height:23px}.row-controls{opacity:1}.empty-card{flex-basis:171px;height:96px}.continue .empty-card{height:96px}.content-row{margin-bottom:26px}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.catalogue-heading{align-items:flex-start;flex-direction:column;gap:6px}.movie-card h3{font-size:12px;line-height:17px}.skip-link{left:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- FeFlix — estados de carregamento / erro ---------- */
+.row-loading,.row-empty,.row-error,.detail-loading,.detail-error{padding:20px var(--inset);color:var(--muted);font-size:14px}
+.row-error,.detail-error{color:#ff8a8a}
+.poster-fallback{display:grid;place-items:center;width:100%;height:100%;padding:10px;text-align:center;font-size:13px;color:var(--muted);background:var(--card)}
+
+/* ---------- FeFlix — página de detalhes ---------- */
+body.overlay-open{overflow:hidden}
+.overlay-view{position:fixed;inset:0;z-index:50;background:var(--background);overflow-y:auto}
+.overlay-back{position:sticky;top:0;z-index:5;margin:16px 0 0 16px;background:#000c;color:var(--foreground);padding:10px 16px;border-radius:5px;font-weight:600}
+.detail-content{min-height:100%}
+.detail-backdrop{height:46vh;min-height:280px;background-size:cover;background-position:top center;position:relative}
+.detail-backdrop-fade{position:absolute;inset:0;background:linear-gradient(to top,var(--background) 0%,transparent 55%)}
+.detail-body{display:flex;gap:24px;padding:0 var(--inset) 24px;margin-top:-80px;position:relative;flex-wrap:wrap}
+.detail-poster{width:190px;border-radius:6px;flex:0 0 190px;box-shadow:0 10px 30px #000a}
+.detail-info{flex:1 1 400px;min-width:0;padding-top:70px}
+.detail-info h2{font-size:30px;font-weight:700;margin-bottom:10px}
+.detail-meta{color:var(--muted);font-size:15px;margin-bottom:8px}
+.detail-genres{color:var(--muted);font-size:14px;margin-bottom:14px}
+.detail-overview{font-size:16px;line-height:1.6;margin-bottom:14px;max-width:700px}
+.detail-credit{font-size:14px;color:var(--muted);margin-bottom:6px}
+.detail-credit strong{color:var(--foreground)}
+.detail-watch{margin-top:18px;display:inline-flex;align-items:center;gap:10px}
+.season-picker{padding:0 var(--inset);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.season-picker label{font-weight:600}
+.season-picker select{background:#222;color:var(--foreground);border:1px solid #555;border-radius:4px;padding:8px 12px}
+.episode-list{padding:0 var(--inset) 40px;display:flex;flex-direction:column;gap:14px}
+.episode-row{display:flex;gap:14px;align-items:flex-start;background:#161616;border-radius:6px;padding:12px;text-align:left;color:var(--foreground)}
+.episode-row:hover{background:#222}
+.episode-thumb{flex:0 0 140px;height:79px;border-radius:4px;overflow:hidden;background:var(--card)}
+.episode-thumb img{width:100%;height:100%;object-fit:cover}
+.episode-text{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.episode-text strong{color:var(--foreground);font-size:15px}
+
+/* ---------- FeFlix — player ---------- */
+.player-wrap{position:relative;width:100%;height:100%;min-height:100vh;background:#000}
+.player-back{position:absolute;top:16px;left:16px;z-index:5;background:#000c;color:var(--foreground);padding:10px 16px;border-radius:5px;font-weight:600}
+.player-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-status{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:24px;font-size:15px}
+.player-status.player-error{color:#ff8a8a}
+
+@media(max-width:800px){.detail-body{margin-top:-60px}.detail-poster{width:140px;flex-basis:140px}.detail-info{padding-top:50px}.detail-info h2{font-size:22px}}
+@media(max-width:600px){.detail-backdrop{height:34vh;min-height:200px}.episode-thumb{flex-basis:100px;height:56px}}
